@@ -1,59 +1,190 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Ticketing App — Backend API
 
-## About Laravel
+> A RESTful backend service built with Laravel to manage authentication, ticket sales, transactions, and user data for the Ticketing App mobile application.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+</div>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Overview
 
-## Learning Laravel
+Ticketing App Backend is a RESTful API developed using Laravel to support a mobile ticketing application. The system manages user authentication, ticket information, categories, transactions, profile management, and communication with the Flutter application through secure API endpoints.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+The backend follows Laravel's MVC architecture and provides a scalable foundation for handling ticket purchases and user interactions while maintaining clean and organized application logic.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+This project was developed as an academic project to implement modern backend development practices using Laravel.
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Features
 
-### Premium Partners
+### Authentication
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+* User Registration
+* Secure Login & Logout
+* Token-based Authentication using Laravel Sanctum
 
-## Contributing
+### Ticket Management
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+* Ticket CRUD
+* Category Management
+* Ticket Listing
+* Search and Filtering
 
-## Code of Conduct
+### Transaction Management
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+* Ticket Ordering
+* Transaction Processing
+* Purchase History
 
-## Security Vulnerabilities
+### User Management
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+* User Profile
+* Profile Image Upload
+* Favorite Tickets
+* User Account Management
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Tech Stack
+
+### Backend
+
+* Laravel
+* PHP
+* Laravel Sanctum
+
+### Database
+
+* MySQL
+
+### API
+
+* REST API
+* JSON
+
+---
+
+## System Architecture
+
+```text
+Flutter Mobile Application
+            │
+       REST API (JSON)
+            │
+Laravel Controllers (MVC)
+            │
+     Business Logic
+            │
+        MySQL Database
+```
+
+---
+
+## Mobile Application
+
+The Flutter mobile application for this project is available here:
+
+**Ticketing App (Flutter)**
+
+https://github.com/naylafaradillaharmen/ticketingFlutter
+
+---
+
+## My Responsibilities
+
+My contributions to this project included:
+
+* Designing the relational database structure.
+* Developing RESTful APIs using Laravel.
+* Implementing secure authentication with Laravel Sanctum.
+* Building CRUD operations for ticket and category management.
+* Developing transaction and order processing features.
+* Implementing profile management, including image upload functionality.
+* Integrating backend services with the Flutter mobile application.
+* Designing consistent API responses for frontend integration.
+* Testing, debugging, and optimizing backend functionality throughout development.
+
+---
+
+## Challenges
+
+Building a backend that could reliably communicate with the Flutter application was one of the primary challenges throughout the project.
+
+The application required consistent API responses, secure authentication, efficient database relationships, and reliable data synchronization between frontend and backend components.
+
+Developing this project strengthened my understanding of REST API development, Laravel architecture, authentication, database design, and backend integration for mobile applications.
+
+---
+
+## Running the Project
+
+### Prerequisites
+
+* PHP 8.2 or later
+* Composer
+* MySQL
+
+### Setup
+
+Install project dependencies.
+
+```bash
+composer install
+```
+
+Copy the environment configuration.
+
+```bash
+cp .env.example .env
+```
+
+Generate the application key.
+
+```bash
+php artisan key:generate
+```
+
+Configure your database inside the `.env` file.
+
+Run the database migrations.
+
+```bash
+php artisan migrate
+```
+
+Create the storage link.
+
+```bash
+php artisan storage:link
+```
+
+Start the development server.
+
+```bash
+php artisan serve
+```
+
+---
+
+## Future Improvements
+
+Potential enhancements for future development include:
+
+* Payment gateway integration.
+* QR code-based ticket validation.
+* Transaction reporting and analytics.
+* Multi-role user management.
+* Email notifications.
+* API documentation using Swagger.
+* Performance optimization and caching.
+
+---
+
+## Project Status
+
+Academic Project
+
+Developed as the backend service for a mobile ticketing application, demonstrating REST API development, authentication, database management, and Laravel-Flutter integration.
