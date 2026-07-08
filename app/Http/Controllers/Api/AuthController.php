@@ -27,4 +27,52 @@ class AuthController extends Controller
             'token' => $token
         ], 200);
     }
+
+    public function logout(Request $request){
+        $request->user()->currentAccessToken()->delete();
+        return response([
+            'message' => 'Logout berhasil'
+        ], 200);
+    }
+
+    public function register(Request $request){
+        $request->validate([
+            'name' => 'required|string',
+            'email' => 'required|string|email|unique:users',
+            'phone' => 'required|string',
+            'password' => 'required|string|confirmed',
+        ]);
+
+        $user =  User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'password' => Hash::make($request->password),
+        ]);
+
+        return response([
+            'user' => $user,
+            'token' => $user->createToken('auth_token')->plainTextToken,
+        ], 200);
+    }
+
+    public function updateProfileImage(Request $request)
+    {
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5120',
+        ]);
+
+        $user = $request->user();
+
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('profile_images', 'public');
+            $user->image = $imagePath;
+            $user->save();
+        }
+
+        return response([
+            'message' => 'Profile image updated successfully',
+            'data' => $user
+        ], 200);
+    }
 }
